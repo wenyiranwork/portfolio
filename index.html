@@ -1,6 +1,23 @@
 <!doctype html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9YB7MEFK48"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-9YB7MEFK48', {send_page_view: false});
+  function gaPageView(){
+    gtag('event', 'page_view', {
+      page_location: location.href,
+      page_path: location.pathname + location.hash,
+      page_title: document.title
+    });
+  }
+  gaPageView();
+  window.addEventListener('hashchange', gaPageView);
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
