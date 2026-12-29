@@ -9,10 +9,12 @@
   gtag('js', new Date());
   gtag('config', 'G-9YB7MEFK48', {send_page_view: false});
   function gaPageView(){
+    var route = location.hash.indexOf('#/') === 0 ? location.hash.slice(1) : '/';
+    var virtualPath = location.pathname.replace(/\/$/, '') + route;
     gtag('event', 'page_view', {
-      page_location: location.href,
-      page_path: location.pathname + location.hash,
-      page_title: document.title
+      page_location: location.origin + virtualPath,
+      page_path: virtualPath,
+      page_title: route === '/' ? document.title : document.title + ' — ' + route.replace('/work/', '')
     });
   }
   gaPageView();
